@@ -101,7 +101,9 @@ describe('plugin manifests', () => {
       for (const match of skill.matchAll(/scripts\/([a-z-]+\.js)/g)) {
         const file = path.join(ROOT, 'skills', dir, 'scripts', match[1]);
         assert.ok(fs.existsSync(file), file);
-        assert.ok(fs.statSync(file).mode & 0o100, `${file} is not executable`);
+        if (process.platform !== 'win32') {
+          assert.ok(fs.statSync(file).mode & 0o100, `${file} is not executable`);
+        }
       }
     }
   });
